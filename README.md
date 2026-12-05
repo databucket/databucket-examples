@@ -24,6 +24,7 @@ Every folder has the same scenarios.
 | 4 | Create test data | A test inserts a fresh record, already reserved, and removes it afterwards |
 | 5 | Find data | A cheat sheet of rules, paging and sorting |
 | 6 | Environment config | Settings of a test environment (URLs, feature flags) kept in Databucket |
+| 7 | Rules in depth | Every kind of rule - text, numbers, booleans, dates (also relative), missing values, fields of the row, nested and / or / not, the API "rules" format - each checked against the rows it finds |
 
 ## Run them
 
