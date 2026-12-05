@@ -32,6 +32,7 @@ Start Databucket with the DEMO dataset (see the [main README](../README.md)), th
 | [`E04_CreateTestDataTest`](src/test/java/pl/databucket/examples/E04_CreateTestDataTest.java) | A test creates its own record and removes it |
 | [`E05_FindDataTest`](src/test/java/pl/databucket/examples/E05_FindDataTest.java) | Rules, paging and sorting |
 | [`E06_EnvironmentConfigTest`](src/test/java/pl/databucket/examples/E06_EnvironmentConfigTest.java) | Configuration of a test environment as a map |
+| [`E07_RulesTest`](src/test/java/pl/databucket/examples/E07_RulesTest.java) | Every kind of rule (text, numbers, booleans, dates, missing values, fields, nested and / or / not), each checked against the rows it finds |
 
 ## In short
 

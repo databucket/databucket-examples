@@ -32,6 +32,7 @@ DATABUCKET_URL=https://databucket.example.com DATABUCKET_PROJECT="My project" np
 | [`04-create-test-data.spec.ts`](tests/04-create-test-data.spec.ts) | A test creates its own record and removes it |
 | [`05-find-data.spec.ts`](tests/05-find-data.spec.ts) | Rules, paging and sorting |
 | [`06-environment-config.spec.ts`](tests/06-environment-config.spec.ts) | Configuration of a test environment as a map |
+| [`07-rules.spec.ts`](tests/07-rules.spec.ts) | Every kind of rule (text, numbers, booleans, dates, missing values, fields, nested and / or / not), each checked against the rows it finds |
 
 ## In short
 

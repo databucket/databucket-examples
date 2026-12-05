@@ -30,6 +30,7 @@ DATABUCKET_URL=https://databucket.example.com DATABUCKET_PROJECT="My project" py
 | [`test_04_create_test_data.py`](tests/test_04_create_test_data.py) | A test creates its own record and removes it |
 | [`test_05_find_data.py`](tests/test_05_find_data.py) | Rules, paging and sorting |
 | [`test_06_environment_config.py`](tests/test_06_environment_config.py) | Configuration of a test environment as a dict |
+| [`test_07_rules.py`](tests/test_07_rules.py) | Every kind of rule (text, numbers, booleans, dates, missing values, fields, nested and / or / not), each checked against the rows it finds |
 
 ## In short
 
