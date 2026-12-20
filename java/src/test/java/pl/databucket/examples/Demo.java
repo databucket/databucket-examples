@@ -10,17 +10,28 @@ import pl.databucket.client.Databucket;
  * <pre>
  * ./mvnw test -Ddatabucket.url=https://databucket.example.com -Ddatabucket.username=tests-robot
  * DATABUCKET_URL=... DATABUCKET_USERNAME=... DATABUCKET_PASSWORD=... DATABUCKET_PROJECT=... ./mvnw test
+ * DATABUCKET_URL=... DATABUCKET_TOKEN=dbk_... ./mvnw test
  * </pre>
- * In a real project keep the password in the secrets of your CI, not in the code.
+ * With an API token (Databucket 4.3.0+, made by an admin in Settings → Users → API tokens) the tests need no password
+ * and no project: the token holds it. In a real project keep the token or the password in the secrets of your CI, not
+ * in the code.
  */
 public final class Demo {
 
-    public static final Databucket DATABUCKET = Databucket.builder(setting("databucket.url", "http://databucket.localhost"))
-            .password(setting("databucket.username", "demo-robot"), setting("databucket.password", "test"))
-            .project(setting("databucket.project", "Acme Shop"))
-            .build();
+    public static final Databucket DATABUCKET = connect();
 
     private Demo() {
+    }
+
+    private static Databucket connect() {
+        Databucket.Builder builder = Databucket.builder(setting("databucket.url", "http://databucket.localhost"));
+        String token = setting("databucket.token", null);
+        if (token != null)
+            return builder.token(token).build();
+        return builder
+                .password(setting("databucket.username", "demo-robot"), setting("databucket.password", "test"))
+                .project(setting("databucket.project", "Acme Shop"))
+                .build();
     }
 
     /** A system property (databucket.url), else an environment variable (DATABUCKET_URL), else the default. */

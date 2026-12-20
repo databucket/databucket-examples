@@ -4,8 +4,11 @@ By default the examples connect to the docker compose of databucket-server with 
 user demo-robot). Change it with environment variables:
 
     DATABUCKET_URL=https://databucket.example.com DATABUCKET_USERNAME=tests-robot DATABUCKET_PASSWORD=... pytest
+    DATABUCKET_URL=https://databucket.example.com DATABUCKET_TOKEN=dbk_... pytest
 
-In a real project keep the password in the secrets of your CI, not in the code.
+With an API token (Databucket 4.3.0+, made by an admin in Settings → Users → API tokens) the tests need no password
+and no project: the token holds it. In a real project keep the token or the password in the secrets of your CI, not
+in the code.
 """
 
 import os
@@ -22,11 +25,16 @@ def setting(name: str, default: str) -> str:
 
 
 # one client for the whole run: signed in once, safe to use from parallel threads
-DATABUCKET = Databucket(
-    setting("DATABUCKET_URL", "http://databucket.localhost"),
-    username=setting("DATABUCKET_USERNAME", "demo-robot"),
-    password=setting("DATABUCKET_PASSWORD", "test"),
-    project=setting("DATABUCKET_PROJECT", "Acme Shop"),
+URL = setting("DATABUCKET_URL", "http://databucket.localhost")
+DATABUCKET = (
+    Databucket(URL, token=os.environ["DATABUCKET_TOKEN"])
+    if os.environ.get("DATABUCKET_TOKEN")
+    else Databucket(
+        URL,
+        username=setting("DATABUCKET_USERNAME", "demo-robot"),
+        password=setting("DATABUCKET_PASSWORD", "test"),
+        project=setting("DATABUCKET_PROJECT", "Acme Shop"),
+    )
 )
 
 
