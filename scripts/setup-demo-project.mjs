@@ -27,7 +27,19 @@ async function call(method, path, token, body) {
   return text ? JSON.parse(text) : null;
 }
 
-const { token } = await call('POST', '/api/public/signin', null, { username: superUser, password: superPassword });
+// a new Databucket creates the super user just after it starts answering: retry the sign-in for a minute
+async function signIn() {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await call('POST', '/api/public/signin', null, { username: superUser, password: superPassword });
+    } catch (e) {
+      if (attempt >= 30) throw e;
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
+  }
+}
+
+const { token } = await signIn();
 
 const projects = await call('GET', '/api/manage/projects', token);
 if (projects.some((project) => project.name === projectName)) {
