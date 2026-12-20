@@ -18,6 +18,7 @@ npm test                                   # all examples, in parallel workers
 npx playwright test tests/01-reserve-test-data.spec.ts
 npm run typecheck
 DATABUCKET_URL=https://databucket.example.com DATABUCKET_PROJECT="My project" npm test
+DATABUCKET_URL=https://databucket.example.com DATABUCKET_TOKEN=dbk_... npm test   # an API token (4.3.0+)
 ```
 
 ## The files

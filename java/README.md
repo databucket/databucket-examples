@@ -17,6 +17,7 @@ Start Databucket with the DEMO dataset (see the [main README](../README.md)), th
 ./mvnw test                                  # all examples
 ./mvnw test -Dtest=E01_ReserveTestDataTest   # one of them
 ./mvnw test -Ddatabucket.url=https://databucket.example.com -Ddatabucket.project="My project"
+DATABUCKET_URL=https://databucket.example.com DATABUCKET_TOKEN=dbk_... ./mvnw test   # an API token (4.3.0+)
 ```
 
 ## The files

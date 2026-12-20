@@ -62,6 +62,10 @@ Another Databucket, project or user: set `DATABUCKET_URL`, `DATABUCKET_PROJECT`,
 `DATABUCKET_PASSWORD`. The user needs the ROBOT role or higher (example 4 removes rows). The examples change only what
 they reserved or created, and set it back.
 
+**Without a password** (Databucket 4.3.0+): an admin of the project makes an [API token](https://github.com/databucket/databucket-server/wiki/Users#api-tokens)
+of the robot user in **Settings → Users → API tokens**; set `DATABUCKET_URL` and `DATABUCKET_TOKEN=dbk_...` (the token
+holds the project). Keep it in the secrets of your CI, like a password.
+
 The GitHub Actions workflow does the same against the latest release of Databucket, on every change and weekly.
 
 ## More

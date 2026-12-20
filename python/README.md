@@ -16,6 +16,7 @@ pip install -r requirements.txt
 pytest                              # all examples
 pytest tests/test_01_reserve_test_data.py
 DATABUCKET_URL=https://databucket.example.com DATABUCKET_PROJECT="My project" pytest
+DATABUCKET_URL=https://databucket.example.com DATABUCKET_TOKEN=dbk_... pytest   # an API token (4.3.0+)
 ```
 
 ## The files
